@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24152f">
+<meta name="description" content="A dreamy flower garden made for Xiao Yan.">
+<title>A Garden for Xiao Yan</title>
+<style>
+:root{
+  --night:#1b142c; --plum:#38213f; --rose:#f5b9cf;
+  --gold:#f8dfad; --cream:#fff1e8; --soft:#f8dce7;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--night)}
+body{
+  margin:0;min-height:100svh;overflow-x:hidden;color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 50% 20%,rgba(151,83,129,.34),transparent 48%),
+    radial-gradient(ellipse at 10% 90%,rgba(86,58,112,.42),transparent 48%),
+    linear-gradient(160deg,#21172f,#39223f 55%,#17152b);
+}
+button{font:inherit}
+#garden{position:relative;min-height:100svh;display:grid;place-items:center;isolation:isolate;padding:28px 16px;overflow:hidden}
+#garden:before,#garden:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background-image:radial-gradient(1px 1px at 12% 18%,#ffe9c9 98%,transparent),
+    radial-gradient(1px 1px at 78% 23%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 36% 72%,#ffe7d4 98%,transparent),
+    radial-gradient(1px 1px at 88% 82%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 58% 11%,#ffe9c9 98%,transparent);
+  opacity:.65;
+}
+#garden:after{filter:blur(1px);transform:translateY(12px);opacity:.35}
+.moon{
+  position:absolute;top:7%;right:9%;width:78px;height:78px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff8df,#eec9a6 70%,#d49b9e);
+  box-shadow:0 0 25px #f8d9c277,0 0 85px #f8d9c233;
+  opacity:.9;
+}
+.moon:after{content:"";position:absolute;width:70px;height:70px;left:20px;top:-8px;
+ border-radius:50%;background:#2a1b37}
+.card{
+  position:relative;width:min(100%,520px);padding:clamp(25px,6vw,44px) 22px;
+  text-align:center;border:1px solid #f7d8df55;border-radius:28px;
+  background:linear-gradient(145deg,#ffffff13,#ffffff06);
+  box-shadow:0 22px 80px #09071466,inset 0 0 35px #f5c3d20b;
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+}
+.eyebrow{font:10px/1.6 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#f6d9bd}
+h1{font-size:clamp(32px,8vw,48px);font-weight:normal;line-height:1.12;margin:17px 0 12px;
+ color:#ffe8e9;text-shadow:0 0 22px #f4a9ca88}
+.subtitle{max-width:350px;margin:0 auto;color:#f4dce3;font-size:15px;line-height:1.8}
+.ornament{color:var(--gold);letter-spacing:.45em;font-size:13px;margin:17px 0}
+.bouquet-button{
+  display:block;width:100%;max-width:300px;margin:12px auto 8px;padding:0;
+  border:0;background:transparent;color:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.bouquet-art{position:relative;height:205px;display:grid;place-items:center;
+ filter:drop-shadow(0 10px 24px #100b1b88);animation:bob 4s ease-in-out infinite}
+.bouquet-art .flowers{font-size:clamp(78px,22vw,112px);line-height:1;position:relative;z-index:2}
+.bouquet-art .ribbon{position:absolute;bottom:14px;font-size:36px;z-index:3}
+.bouquet-art:before{content:"";position:absolute;width:190px;height:160px;border-radius:50%;
+ background:#f7a9c522;filter:blur(24px)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.tap-hint{font:10px Arial,sans-serif;letter-spacing:.28em;color:#f7d4df;margin-top:3px}
+#reveal{display:none;animation:revealIn 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes revealIn{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.name{font-size:clamp(43px,12vw,66px);font-weight:normal;letter-spacing:.02em;
+ color:#ffe4b8;text-shadow:0 0 12px #f9c6d5,0 0 38px #f3a6ca88;margin:13px 0 4px}
+.chinese{font-size:23px;letter-spacing:.38em;color:#f8d8e5;margin:10px 0 18px}
+.message{font-size:15px;line-height:1.95;color:#ffedf0;margin:15px auto;max-width:350px}
+.signature{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#f2d4bd;margin-top:24px}
+.replay{
+  margin-top:24px;padding:11px 22px;border:1px solid #f5d4df99;border-radius:30px;
+  background:#ffffff0b;color:#ffedf0;font:11px Arial,sans-serif;letter-spacing:.12em;
+  cursor:pointer;transition:background .25s,transform .25s;
+}
+.replay:hover{background:#ffffff20;transform:translateY(-2px)}
+button:focus-visible{outline:2px solid #ffe4b8;outline-offset:5px}
+.petal,.sparkle{position:absolute;pointer-events:none;z-index:4;will-change:transform,opacity}
+.petal{top:-35px;animation:fall linear forwards;filter:drop-shadow(0 2px 5px #ffb8d455)}
+@keyframes fall{to{transform:translate3d(var(--drift),110svh,0) rotate(var(--spin));opacity:.08}}
+.sparkle{color:#ffe8b9;animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:.95;transform:scale(1.25)}}
+.footer{font:9px Arial,sans-serif;letter-spacing:.18em;color:#e8cbd6aa;margin-top:24px}
+@media(max-height:700px){#garden{padding:14px}.card{padding:20px 18px}.bouquet-art{height:155px}.bouquet-art .flowers{font-size:82px}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<main id="garden">
+  <div class="moon" aria-hidden="true"></div>
+  <section class="card" aria-live="polite">
+    <div id="opening">
+      <div class="eyebrow">A little dream beneath the moon</div>
+      <h1>A Garden for You</h1>
+      <p class="subtitle">Some flowers are too lovely for words.<br>So I made a little garden just for you.</p>
+      <div class="ornament">✧ ❀ ✧</div>
+      <button class="bouquet-button" id="openBouquet" aria-label="Tap to open the flower bouquet">
+        <span class="bouquet-art" aria-hidden="true">
+          <span class="flowers">💐</span>
+          <span class="ribbon">🎀</span>
+        </span>
+      </button>
+      <div class="tap-hint">✦ TAP THE BOUQUET ✦</div>
+      <div class="footer">MADE WITH WARM WISHES</div>
+    </div>
+
+    <div id="reveal">
+      <div class="eyebrow">A thousand petals, one special name</div>
+      <div class="name">Xiao Yan</div>
+      <div class="chinese">献给你</div>
+      <div class="ornament">─── ✧ ❀ ✧ ───</div>
+      <div style="font-size:43px" aria-hidden="true">🌸 🦋 🌷</div>
+      <p class="message">
+        If every flower could carry a wish,<br>
+        I would send them all to you.<br>
+        May your days be gentle, bright,<br>
+        and filled with beautiful little moments.
+      </p>
+      <div class="signature">A little garden, made especially for you</div>
+      <button class="replay" id="replayButton">WATCH THE MAGIC AGAIN ✧</button>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const opening = document.getElementById("opening");
+  const reveal = document.getElementById("reveal");
+  const garden = document.getElementById("garden");
+  const openButton = document.getElementById("openBouquet");
+  const replayButton = document.getElementById("replayButton");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let opened = false;
+  let rainTimer = null;
+  let sparkleTimer = null;
+
+  function makePetals(count = 22) {
+    if (reducedMotion) return;
+    const symbols = ["🌸", "✿", "❀", "🩷", "✨"];
+    for (let i = 0; i < count; i++) {
+      const petal = document.createElement("span");
+      petal.className = "petal";
+      petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.fontSize = (12 + Math.random() * 13) + "px";
+      petal.style.setProperty("--drift", (Math.random() * 150 - 75) + "px");
+      petal.style.setProperty("--spin", (Math.random() * 600 - 300) + "deg");
+      petal.style.animationDuration = (7 + Math.random() * 6) + "s";
+      garden.appendChild(petal);
+      petal.addEventListener("animationend", () => petal.remove(), {once:true});
+    }
+  }
+
+  function addSparkles() {
+    if (reducedMotion) return;
+    for (let i = 0; i < 14; i++) {
+      const star = document.createElement("span");
+      star.className = "sparkle";
+      star.textContent = "✦";
+      star.style.left = (5 + Math.random() * 90) + "%";
+      star.style.top = (5 + Math.random() * 90) + "%";
+      star.style.fontSize = (8 + Math.random() * 10) + "px";
+      star.style.animationDelay = (Math.random() * 2) + "s";
+      garden.appendChild(star);
+    }
+  }
+
+  function openGarden() {
+    if (opened) return;
+    opened = true;
+    opening.hidden = true;
+    opening.style.display = "none";
+    reveal.style.display = "block";
+    makePetals(34);
+    addSparkles();
+    if (!reducedMotion) rainTimer = window.setInterval(() => makePetals(8), 2600);
+  }
+
+  function replay() {
+    if (rainTimer) window.clearInterval(rainTimer);
+    garden.querySelectorAll(".petal,.sparkle").forEach(el => el.remove());
+    reveal.style.display = "none";
+    opening.hidden = false;
+    opening.style.display = "block";
+    opened = false;
+  }
+
+  openButton.addEventListener("click", openGarden);
+  replayButton.addEventListener("click", replay);
+})();
+</script>
+</body>
+</html>
